@@ -15,6 +15,15 @@ export const signup = async userData => {
   return { user: newUser, token };
 };
 
+export const createAdmin = async (userData, adminSecret) => {
+  if (!adminSecret || adminSecret !== process.env.ADMIN_SECRET) {
+    throw new AppError('Invalid or missing admin secret', 403);
+  }
+  const newUser = await User.create({ ...userData, isAdmin: true });
+  const token = signToken(newUser._id);
+  return { user: newUser, token };
+};
+
 export const login = async (email, password) => {
   if (!email || !password) {
     throw new AppError('Please provide email and password!', 400);

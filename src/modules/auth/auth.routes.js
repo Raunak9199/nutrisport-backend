@@ -6,6 +6,7 @@ const router = Router();
 
 router.post('/signup', authController.signup);
 router.post('/login', authController.login);
+router.post('/create-admin', authController.createAdmin); // requires x-admin-secret header
 
 router.use(protect);
 
