@@ -34,3 +34,22 @@ export const getMyOrders = async userId => {
     .populate('products.productId', 'title thumbnail price')
     .sort({ createdAt: -1 });
 };
+
+export const updateOrderStatus = async (orderId, status) => {
+  const validStatuses = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+  if (!validStatuses.includes(status)) {
+    throw new AppError('Invalid status value', 400);
+  }
+
+  const order = await Order.findByIdAndUpdate(
+    orderId,
+    { status },
+    { new: true, runValidators: true }
+  ).populate('products.productId', 'title thumbnail price');
+
+  if (!order) {
+    throw new AppError('No order found with that ID', 404);
+  }
+
+  return order;
+};

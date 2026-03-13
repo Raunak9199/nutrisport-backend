@@ -75,6 +75,21 @@
               "raw": "{\n  \"city\": \"Mumbai\",\n  \"postalCode\": 400001,\n  \"address\": \"123 Main St\",\n  \"phoneNumber\": { \"dialCode\": 91, \"number\": \"9876543210\" }\n}"
             }
           }
+        },
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/create-admin",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-admin-secret", "value": "my_admin_secret_123" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Super\",\n  \"lastName\": \"Admin\",\n  \"email\": \"admin@nutrisport.com\",\n  \"password\": \"admin1234\"\n}"
+            }
+          }
         }
       ]
     },
@@ -252,6 +267,21 @@
             "method": "GET",
             "url": "{{base_url}}/orders/my",
             "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Order Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/orders/:id/status",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Shipped\"\n}"
+            }
           }
         }
       ]
