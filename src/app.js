@@ -36,8 +36,8 @@ app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 
-// 404 handler
-app.all('*', (req, res, next) => {
+// 404 handler — app.all('*') is not valid in Express 5 (path-to-regexp v8)
+app.use((req, res, next) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
 });
 
