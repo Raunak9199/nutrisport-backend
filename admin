@@ -1,0 +1,25 @@
+POST http://localhost:5000/api/auth/create-admin
+
+Headers:
+
+Key	Value
+Content-Type	application/json
+x-admin-secret	my_admin_secret_123
+Body (raw JSON):
+
+json
+{
+  "firstName": "Super",
+  "lastName": "Admin",
+  "email": "admin@nutrisport.com",
+  "password": "admin1234"
+}
+Response will include the JWT token — copy it and set it as admin_token in your Postman collection to use on all admin product routes.
+
+Security: The ADMIN_SECRET lives only in your 
+
+.env
+ file. Anyone without it gets a 403 Forbidden. You can change the value my_admin_secret_123 in 
+
+.env
+ to anything you want.

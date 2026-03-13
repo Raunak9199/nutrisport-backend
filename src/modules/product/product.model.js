@@ -34,7 +34,7 @@ const productSchema = new mongoose.Schema({
   toJSON: {
     transform: function (doc, ret) {
       ret.id = ret._id;
-      ret.createdAt = ret.createdAt.getTime();
+      if (ret.createdAt) ret.createdAt = ret.createdAt.getTime();
       ret.isNew = ret.isNewProduct;
       delete ret.isNewProduct;
       delete ret._id;
